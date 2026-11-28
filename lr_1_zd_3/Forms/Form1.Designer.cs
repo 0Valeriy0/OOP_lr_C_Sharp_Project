@@ -28,12 +28,13 @@
         /// </summary>
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Form1));
             menuStrip1 = new MenuStrip();
             менюToolStripMenuItem = new ToolStripMenuItem();
             спортсмениToolStripMenuItem = new ToolStripMenuItem();
             тренериToolStripMenuItem = new ToolStripMenuItem();
-            групиToolStripMenuItem = new ToolStripMenuItem();
             тренуванняToolStripMenuItem = new ToolStripMenuItem();
+            групиToolStripMenuItem = new ToolStripMenuItem();
             змаганняToolStripMenuItem = new ToolStripMenuItem();
             результатиToolStripMenuItem = new ToolStripMenuItem();
             вихідToolStripMenuItem = new ToolStripMenuItem();
@@ -47,6 +48,13 @@
             сортуванняToolStripMenuItem = new ToolStripMenuItem();
             заПрізвищемToolStripMenuItem = new ToolStripMenuItem();
             заІменемПеревантаженняОператорівToolStripMenuItem = new ToolStripMenuItem();
+            фільтруванняToolStripMenuItem = new ToolStripMenuItem();
+            веслуванняФільтрToolStripMenuItem = new ToolStripMenuItem();
+            велоспортФільтрToolStripMenuItem = new ToolStripMenuItem();
+            усіСпортсмениФільтрToolStripMenuItem = new ToolStripMenuItem();
+            фільтрРоздільникToolStripSeparator = new ToolStripSeparator();
+            записФільтруJsonToolStripMenuItem = new ToolStripMenuItem();
+            читанняФільтруJsonToolStripMenuItem = new ToolStripMenuItem();
             перевантаженняОператорівToolStripMenuItem = new ToolStripMenuItem();
             розрядToolStripMenuItem = new ToolStripMenuItem();
             toolStripMenuItem2 = new ToolStripMenuItem();
@@ -71,14 +79,22 @@
             textBox_inputNameSportsmen = new TextBox();
             label6 = new Label();
             label5 = new Label();
+            label_bloodGroup = new Label();
+            comboBox_bloodGroup = new ComboBox();
+            checkBox_medAccess = new CheckBox();
+            label_medDate = new Label();
+            dateTimePicker_medInspection = new DateTimePicker();
             statusStrip2 = new StatusStrip();
             toolStripStatusLabel1 = new ToolStripStatusLabel();
             toolStrip1 = new ToolStrip();
             toolStripButton1 = new ToolStripButton();
             toolStripButton2 = new ToolStripButton();
             toolStripButton3 = new ToolStripButton();
+            toolStripButton4 = new ToolStripButton();
+            toolStripLabel1 = new ToolStripLabel();
             openFileDialog1 = new OpenFileDialog();
             saveFileDialog1 = new SaveFileDialog();
+            рефлексіяToolStripMenuItem = new ToolStripMenuItem();
             menuStrip1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dataGridView1_Input).BeginInit();
             ((System.ComponentModel.ISupportInitialize)dataGridView2_Output).BeginInit();
@@ -92,16 +108,24 @@
             // 
             menuStrip1.Font = new Font("Segoe UI", 10.2F);
             menuStrip1.ImageScalingSize = new Size(20, 20);
-            menuStrip1.Items.AddRange(new ToolStripItem[] { менюToolStripMenuItem, роботаЗФайломToolStripMenuItem, довідкаToolStripMenuItem, сортуванняToolStripMenuItem, перевантаженняОператорівToolStripMenuItem });
+            menuStrip1.Items.AddRange(new ToolStripItem[] { менюToolStripMenuItem, роботаЗФайломToolStripMenuItem, довідкаToolStripMenuItem, сортуванняToolStripMenuItem, фільтруванняToolStripMenuItem, перевантаженняОператорівToolStripMenuItem });
             menuStrip1.Location = new Point(0, 0);
             menuStrip1.Name = "menuStrip1";
             menuStrip1.Size = new Size(1924, 31);
             menuStrip1.TabIndex = 0;
             menuStrip1.Text = "menuStrip1";
+            menuStrip1.BackColor = Color.FromArgb(27, 94, 32);
+            menuStrip1.RenderMode = ToolStripRenderMode.System;
+            менюToolStripMenuItem.ForeColor = Color.White;
+            роботаЗФайломToolStripMenuItem.ForeColor = Color.White;
+            довідкаToolStripMenuItem.ForeColor = Color.White;
+            сортуванняToolStripMenuItem.ForeColor = Color.White;
+            фільтруванняToolStripMenuItem.ForeColor = Color.White;
+            перевантаженняОператорівToolStripMenuItem.ForeColor = Color.White;
             // 
             // менюToolStripMenuItem
             // 
-            менюToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { спортсмениToolStripMenuItem, тренериToolStripMenuItem, групиToolStripMenuItem, тренуванняToolStripMenuItem, змаганняToolStripMenuItem, результатиToolStripMenuItem, вихідToolStripMenuItem });
+            менюToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { спортсмениToolStripMenuItem, тренериToolStripMenuItem, тренуванняToolStripMenuItem, групиToolStripMenuItem, змаганняToolStripMenuItem, результатиToolStripMenuItem, вихідToolStripMenuItem });
             менюToolStripMenuItem.Name = "менюToolStripMenuItem";
             менюToolStripMenuItem.Size = new Size(72, 27);
             менюToolStripMenuItem.Text = "Меню";
@@ -120,17 +144,19 @@
             тренериToolStripMenuItem.Text = "Тренери";
             тренериToolStripMenuItem.Click += тренериToolStripMenuItem_Click;
             // 
-            // групиToolStripMenuItem
-            // 
-            групиToolStripMenuItem.Name = "групиToolStripMenuItem";
-            групиToolStripMenuItem.Size = new Size(191, 28);
-            групиToolStripMenuItem.Text = "Групи";
-            // 
             // тренуванняToolStripMenuItem
             // 
             тренуванняToolStripMenuItem.Name = "тренуванняToolStripMenuItem";
             тренуванняToolStripMenuItem.Size = new Size(191, 28);
             тренуванняToolStripMenuItem.Text = "Тренування";
+            тренуванняToolStripMenuItem.Click += тренуванняToolStripMenuItem_Click;
+            // 
+            // групиToolStripMenuItem
+            // 
+            групиToolStripMenuItem.Name = "групиToolStripMenuItem";
+            групиToolStripMenuItem.Size = new Size(191, 28);
+            групиToolStripMenuItem.Text = "Групи";
+            групиToolStripMenuItem.Click += групиToolStripMenuItem_Click;
             // 
             // змаганняToolStripMenuItem
             // 
@@ -149,6 +175,7 @@
             вихідToolStripMenuItem.Name = "вихідToolStripMenuItem";
             вихідToolStripMenuItem.Size = new Size(191, 28);
             вихідToolStripMenuItem.Text = "Вихід";
+            вихідToolStripMenuItem.Click += вихідToolStripMenuItem_Click;
             // 
             // роботаЗФайломToolStripMenuItem
             // 
@@ -180,7 +207,7 @@
             // 
             // довідкаToolStripMenuItem
             // 
-            довідкаToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { проToolStripMenuItem, проРозробникаToolStripMenuItem });
+            довідкаToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { проToolStripMenuItem, проРозробникаToolStripMenuItem, рефлексіяToolStripMenuItem });
             довідкаToolStripMenuItem.Name = "довідкаToolStripMenuItem";
             довідкаToolStripMenuItem.Size = new Size(85, 27);
             довідкаToolStripMenuItem.Text = "Довідка";
@@ -190,6 +217,7 @@
             проToolStripMenuItem.Name = "проToolStripMenuItem";
             проToolStripMenuItem.Size = new Size(226, 28);
             проToolStripMenuItem.Text = "Про програму";
+            проToolStripMenuItem.Click += проToolStripMenuItem_Click;
             // 
             // проРозробникаToolStripMenuItem
             // 
@@ -217,6 +245,53 @@
             заІменемПеревантаженняОператорівToolStripMenuItem.Size = new Size(411, 28);
             заІменемПеревантаженняОператорівToolStripMenuItem.Text = "За іменем(Перевантаження операторів)";
             заІменемПеревантаженняОператорівToolStripMenuItem.Click += заІменемПеревантаженняОператорівToolStripMenuItem_Click;
+            //
+            // фільтруванняToolStripMenuItem
+            //
+            фільтруванняToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { веслуванняФільтрToolStripMenuItem, велоспортФільтрToolStripMenuItem, усіСпортсмениФільтрToolStripMenuItem, фільтрРоздільникToolStripSeparator, записФільтруJsonToolStripMenuItem, читанняФільтруJsonToolStripMenuItem });
+            фільтруванняToolStripMenuItem.Name = "фільтруванняToolStripMenuItem";
+            фільтруванняToolStripMenuItem.Size = new Size(124, 27);
+            фільтруванняToolStripMenuItem.Text = "Фільтрування";
+            //
+            // веслуванняФільтрToolStripMenuItem
+            //
+            веслуванняФільтрToolStripMenuItem.Name = "веслуванняФільтрToolStripMenuItem";
+            веслуванняФільтрToolStripMenuItem.Size = new Size(260, 28);
+            веслуванняФільтрToolStripMenuItem.Text = "Веслування";
+            веслуванняФільтрToolStripMenuItem.Click += веслуванняФільтрToolStripMenuItem_Click;
+            //
+            // велоспортФільтрToolStripMenuItem
+            //
+            велоспортФільтрToolStripMenuItem.Name = "велоспортФільтрToolStripMenuItem";
+            велоспортФільтрToolStripMenuItem.Size = new Size(260, 28);
+            велоспортФільтрToolStripMenuItem.Text = "Велоспорт";
+            велоспортФільтрToolStripMenuItem.Click += велоспортФільтрToolStripMenuItem_Click;
+            //
+            // усіСпортсмениФільтрToolStripMenuItem
+            //
+            усіСпортсмениФільтрToolStripMenuItem.Name = "усіСпортсмениФільтрToolStripMenuItem";
+            усіСпортсмениФільтрToolStripMenuItem.Size = new Size(260, 28);
+            усіСпортсмениФільтрToolStripMenuItem.Text = "Показати всіх";
+            усіСпортсмениФільтрToolStripMenuItem.Click += усіСпортсмениФільтрToolStripMenuItem_Click;
+            //
+            // фільтрРоздільникToolStripSeparator
+            //
+            фільтрРоздільникToolStripSeparator.Name = "фільтрРоздільникToolStripSeparator";
+            фільтрРоздільникToolStripSeparator.Size = new Size(257, 6);
+            //
+            // записФільтруJsonToolStripMenuItem
+            //
+            записФільтруJsonToolStripMenuItem.Name = "записФільтруJsonToolStripMenuItem";
+            записФільтруJsonToolStripMenuItem.Size = new Size(260, 28);
+            записФільтруJsonToolStripMenuItem.Text = "Записати результат у JSON...";
+            записФільтруJsonToolStripMenuItem.Click += записФільтруJsonToolStripMenuItem_Click;
+            //
+            // читанняФільтруJsonToolStripMenuItem
+            //
+            читанняФільтруJsonToolStripMenuItem.Name = "читанняФільтруJsonToolStripMenuItem";
+            читанняФільтруJsonToolStripMenuItem.Size = new Size(260, 28);
+            читанняФільтруJsonToolStripMenuItem.Text = "Прочитати результат з JSON...";
+            читанняФільтруJsonToolStripMenuItem.Click += читанняФільтруJsonToolStripMenuItem_Click;
             // 
             // перевантаженняОператорівToolStripMenuItem
             // 
@@ -249,6 +324,7 @@
             // label1
             // 
             label1.AutoSize = true;
+            label1.Anchor = AnchorStyles.Top;
             label1.Location = new Point(1244, 31);
             label1.Name = "label1";
             label1.Size = new Size(83, 20);
@@ -258,16 +334,33 @@
             // dataGridView1_Input
             // 
             dataGridView1_Input.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dataGridView1_Input.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             dataGridView1_Input.Location = new Point(711, 89);
             dataGridView1_Input.Name = "dataGridView1_Input";
             dataGridView1_Input.RowHeadersWidth = 51;
             dataGridView1_Input.Size = new Size(1215, 297);
             dataGridView1_Input.TabIndex = 2;
+            dataGridView1_Input.BackgroundColor = Color.White;
+            dataGridView1_Input.GridColor = Color.FromArgb(210, 227, 212);
+            dataGridView1_Input.BorderStyle = BorderStyle.FixedSingle;
+            dataGridView1_Input.EnableHeadersVisualStyles = false;
+            dataGridView1_Input.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.Single;
+            dataGridView1_Input.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(27, 94, 32);
+            dataGridView1_Input.ColumnHeadersDefaultCellStyle.ForeColor = Color.White;
+            dataGridView1_Input.ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.FromArgb(27, 94, 32);
+            dataGridView1_Input.ColumnHeadersDefaultCellStyle.SelectionForeColor = Color.White;
+            dataGridView1_Input.RowHeadersDefaultCellStyle.BackColor = Color.FromArgb(232, 243, 233);
+            dataGridView1_Input.RowHeadersDefaultCellStyle.SelectionBackColor = Color.FromArgb(208, 235, 211);
+            dataGridView1_Input.DefaultCellStyle.ForeColor = Color.FromArgb(33, 37, 41);
+            dataGridView1_Input.DefaultCellStyle.SelectionBackColor = Color.FromArgb(208, 235, 211);
+            dataGridView1_Input.DefaultCellStyle.SelectionForeColor = Color.FromArgb(33, 37, 41);
+            dataGridView1_Input.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(242, 249, 243);
             // 
             // label2
             // 
             label2.AutoSize = true;
             label2.Font = new Font("Segoe UI", 13.8F, FontStyle.Regular, GraphicsUnit.Point, 204);
+            label2.Anchor = AnchorStyles.Top;
             label2.Location = new Point(1388, 401);
             label2.Name = "label2";
             label2.Size = new Size(127, 31);
@@ -277,11 +370,27 @@
             // dataGridView2_Output
             // 
             dataGridView2_Output.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dataGridView2_Output.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             dataGridView2_Output.Location = new Point(711, 435);
             dataGridView2_Output.Name = "dataGridView2_Output";
             dataGridView2_Output.RowHeadersWidth = 51;
             dataGridView2_Output.Size = new Size(1213, 300);
             dataGridView2_Output.TabIndex = 4;
+            dataGridView2_Output.BackgroundColor = Color.White;
+            dataGridView2_Output.GridColor = Color.FromArgb(210, 227, 212);
+            dataGridView2_Output.BorderStyle = BorderStyle.FixedSingle;
+            dataGridView2_Output.EnableHeadersVisualStyles = false;
+            dataGridView2_Output.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.Single;
+            dataGridView2_Output.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(27, 94, 32);
+            dataGridView2_Output.ColumnHeadersDefaultCellStyle.ForeColor = Color.White;
+            dataGridView2_Output.ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.FromArgb(27, 94, 32);
+            dataGridView2_Output.ColumnHeadersDefaultCellStyle.SelectionForeColor = Color.White;
+            dataGridView2_Output.RowHeadersDefaultCellStyle.BackColor = Color.FromArgb(232, 243, 233);
+            dataGridView2_Output.RowHeadersDefaultCellStyle.SelectionBackColor = Color.FromArgb(208, 235, 211);
+            dataGridView2_Output.DefaultCellStyle.ForeColor = Color.FromArgb(33, 37, 41);
+            dataGridView2_Output.DefaultCellStyle.SelectionBackColor = Color.FromArgb(208, 235, 211);
+            dataGridView2_Output.DefaultCellStyle.SelectionForeColor = Color.FromArgb(33, 37, 41);
+            dataGridView2_Output.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(242, 249, 243);
             // 
             // label3
             // 
@@ -319,6 +428,11 @@
             groupBox2_sportRozrad.Controls.Add(label5);
             groupBox2_sportRozrad.Controls.Add(label3);
             groupBox2_sportRozrad.Controls.Add(comboBox1_sportSelect);
+            groupBox2_sportRozrad.Controls.Add(label_bloodGroup);
+            groupBox2_sportRozrad.Controls.Add(comboBox_bloodGroup);
+            groupBox2_sportRozrad.Controls.Add(checkBox_medAccess);
+            groupBox2_sportRozrad.Controls.Add(label_medDate);
+            groupBox2_sportRozrad.Controls.Add(dateTimePicker_medInspection);
             groupBox2_sportRozrad.Location = new Point(12, 89);
             groupBox2_sportRozrad.Name = "groupBox2_sportRozrad";
             groupBox2_sportRozrad.Size = new Size(693, 649);
@@ -448,6 +562,54 @@
             label5.TabIndex = 7;
             label5.Text = "І'мя:";
             // 
+            // label_bloodGroup
+            // 
+            label_bloodGroup.AutoSize = true;
+            label_bloodGroup.Font = new Font("Segoe UI", 13.8F);
+            label_bloodGroup.Location = new Point(38, 483);
+            label_bloodGroup.Name = "label_bloodGroup";
+            label_bloodGroup.Size = new Size(142, 31);
+            label_bloodGroup.TabIndex = 42;
+            label_bloodGroup.Text = "Група крові:";
+            // 
+            // comboBox_bloodGroup
+            // 
+            comboBox_bloodGroup.Font = new Font("Segoe UI", 13.8F);
+            comboBox_bloodGroup.FormattingEnabled = true;
+            comboBox_bloodGroup.Location = new Point(242, 480);
+            comboBox_bloodGroup.Name = "comboBox_bloodGroup";
+            comboBox_bloodGroup.Size = new Size(257, 39);
+            comboBox_bloodGroup.TabIndex = 41;
+            // 
+            // checkBox_medAccess
+            // 
+            checkBox_medAccess.AutoSize = true;
+            checkBox_medAccess.Font = new Font("Segoe UI", 13.8F);
+            checkBox_medAccess.Location = new Point(42, 530);
+            checkBox_medAccess.Name = "checkBox_medAccess";
+            checkBox_medAccess.Size = new Size(233, 35);
+            checkBox_medAccess.TabIndex = 43;
+            checkBox_medAccess.Text = "Допуск до змагань";
+            checkBox_medAccess.UseVisualStyleBackColor = true;
+            // 
+            // label_medDate
+            // 
+            label_medDate.AutoSize = true;
+            label_medDate.Font = new Font("Segoe UI", 13.8F);
+            label_medDate.Location = new Point(38, 575);
+            label_medDate.Name = "label_medDate";
+            label_medDate.Size = new Size(185, 31);
+            label_medDate.TabIndex = 44;
+            label_medDate.Text = "Дата медогляду:";
+            // 
+            // dateTimePicker_medInspection
+            // 
+            dateTimePicker_medInspection.Font = new Font("Segoe UI", 13.8F);
+            dateTimePicker_medInspection.Location = new Point(242, 570);
+            dateTimePicker_medInspection.Name = "dateTimePicker_medInspection";
+            dateTimePicker_medInspection.Size = new Size(257, 38);
+            dateTimePicker_medInspection.TabIndex = 45;
+            // 
             // statusStrip2
             // 
             statusStrip2.ImageScalingSize = new Size(20, 20);
@@ -457,6 +619,9 @@
             statusStrip2.Size = new Size(1924, 26);
             statusStrip2.TabIndex = 13;
             statusStrip2.Text = "statusStrip2";
+            statusStrip2.BackColor = Color.FromArgb(27, 94, 32);
+            statusStrip2.RenderMode = ToolStripRenderMode.System;
+            toolStripStatusLabel1.ForeColor = Color.White;
             // 
             // toolStripStatusLabel1
             // 
@@ -468,12 +633,14 @@
             // 
             toolStrip1.Font = new Font("Segoe UI", 10.2F);
             toolStrip1.ImageScalingSize = new Size(20, 20);
-            toolStrip1.Items.AddRange(new ToolStripItem[] { toolStripButton1, toolStripButton2, toolStripButton3 });
+            toolStrip1.Items.AddRange(new ToolStripItem[] { toolStripButton1, toolStripButton2, toolStripButton3, toolStripButton4, toolStripLabel1 });
             toolStrip1.Location = new Point(0, 31);
             toolStrip1.Name = "toolStrip1";
             toolStrip1.Size = new Size(1924, 27);
             toolStrip1.TabIndex = 14;
             toolStrip1.Text = "toolStrip1";
+            toolStrip1.BackColor = Color.FromArgb(232, 243, 233);
+            toolStrip1.RenderMode = ToolStripRenderMode.System;
             // 
             // toolStripButton1
             // 
@@ -505,15 +672,41 @@
             toolStripButton3.Text = "toolStripButton3";
             toolStripButton3.Click += toolStripButton3_Click;
             // 
+            // toolStripButton4
+            // 
+            toolStripButton4.DisplayStyle = ToolStripItemDisplayStyle.Image;
+            toolStripButton4.Image = (Image)resources.GetObject("toolStripButton4.Image");
+            toolStripButton4.ImageTransparentColor = Color.Magenta;
+            toolStripButton4.Name = "toolStripButton4";
+            toolStripButton4.Size = new Size(29, 24);
+            toolStripButton4.Text = "toolStripButton4";
+            toolStripButton4.Click += toolStripButton4_Click;
+            // 
+            // toolStripLabel1
+            // 
+            toolStripLabel1.Name = "toolStripLabel1";
+            toolStripLabel1.Size = new Size(256, 24);
+            toolStripLabel1.Text = "Внести дані про медичну карту";
+            toolStripLabel1.Click += toolStripLabel1_Click;
+            // 
             // openFileDialog1
             // 
             openFileDialog1.FileName = "openFileDialog1";
             // 
+            // рефлексіяToolStripMenuItem
+            // 
+            рефлексіяToolStripMenuItem.Name = "рефлексіяToolStripMenuItem";
+            рефлексіяToolStripMenuItem.Size = new Size(226, 28);
+            рефлексіяToolStripMenuItem.Text = "Рефлексія";
+            рефлексіяToolStripMenuItem.Click += рефлексіяToolStripMenuItem_Click;
+            // 
             // Form1
             // 
+            BackColor = Color.FromArgb(245, 249, 245);
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1924, 780);
+            WindowState = FormWindowState.Maximized;
             Controls.Add(toolStrip1);
             Controls.Add(statusStrip2);
             Controls.Add(groupBox2_sportRozrad);
@@ -587,6 +780,13 @@
         private SaveFileDialog saveFileDialog1;
         private ToolStripMenuItem сортуванняToolStripMenuItem;
         private ToolStripMenuItem заПрізвищемToolStripMenuItem;
+        private ToolStripMenuItem фільтруванняToolStripMenuItem;
+        private ToolStripMenuItem веслуванняФільтрToolStripMenuItem;
+        private ToolStripMenuItem велоспортФільтрToolStripMenuItem;
+        private ToolStripMenuItem усіСпортсмениФільтрToolStripMenuItem;
+        private ToolStripSeparator фільтрРоздільникToolStripSeparator;
+        private ToolStripMenuItem записФільтруJsonToolStripMenuItem;
+        private ToolStripMenuItem читанняФільтруJsonToolStripMenuItem;
         private ToolStripMenuItem перевантаженняОператорівToolStripMenuItem;
         private ToolStripMenuItem розрядToolStripMenuItem;
         private Label label4;
@@ -594,5 +794,13 @@
         private ToolStripMenuItem toolStripMenuItem2;
         private ToolStripMenuItem toolStripMenuItem3;
         private ToolStripMenuItem заІменемПеревантаженняОператорівToolStripMenuItem;
+        private ToolStripButton toolStripButton4;
+        private ToolStripLabel toolStripLabel1;
+        private ComboBox comboBox_bloodGroup;
+        private Label label_bloodGroup;
+        private CheckBox checkBox_medAccess;
+        private Label label_medDate;
+        private DateTimePicker dateTimePicker_medInspection;
+        private ToolStripMenuItem рефлексіяToolStripMenuItem;
     }
 }
