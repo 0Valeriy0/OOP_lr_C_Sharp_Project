@@ -1,11 +1,18 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
+using System.Text.Json.Serialization;
+using System.Xml.Serialization;
 
 namespace ClassLibrary1.Class
 {
+    // [XmlType] задає назву елемента для кожного тренера у XML-файлі: <Тренер>...</Тренер>
+    [XmlType("Тренер")]
     public class Coach : Person
     {
+        [JsonPropertyName("Звання")]
+        [JsonPropertyOrder(6)]
+        [XmlElement("Звання")]
         public string CoachRank { get; set; }
 
         // Конструктор без параметрів

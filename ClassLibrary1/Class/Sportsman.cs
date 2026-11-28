@@ -2,14 +2,22 @@
 using System;
 using System.Collections.Generic;
 using System.Text;
+using System.Text.Json.Serialization;
 
 namespace ClassLibrary1.Class
 {
     public class Sportsman : Person, ITrainingBooking
     {
+        [JsonPropertyName("Розряд")]
+        [JsonPropertyOrder(6)]
         public string SportRank { get; set; }
+
+        [JsonPropertyName("ПризовіМісця")]
+        [JsonPropertyOrder(7)]
         public int PrizePlaces { get; set; }
-        
+
+        [JsonPropertyName("МедичнаКартка")]
+        [JsonPropertyOrder(8)]
         public MedicalCard MedicalCard { get; set; }
 
         // Конструктор без параметрів
